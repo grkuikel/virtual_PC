@@ -100,8 +100,9 @@ filter:blur(3px);opacity:0!important;transform:rotate(-9deg);transform-origin:le
 .hs-cable{left:42%;top:48%;width:24%;height:29%}
 
 .toast{position:absolute;left:15px;bottom:15px;padding:8px 11px;border:1px solid #353b45;background:#080a0ddd;
-border-radius:8px;font-size:11px;color:#e3e7ec;opacity:0;transform:translateY(6px);transition:.2s;pointer-events:none}
+border-radius:8px;font-size:11px;color:#e3e7ec;opacity:0;transform:translateY(6px);transition:.2s;pointer-events:none;max-height:120px;overflow-y:auto}
 .toast.show{opacity:1;transform:none}
+.toast div.ok{color:#22c55e}.toast div.warn{color:#facc15}.toast div.err{color:#ef4444}
 
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;background:#0e1014;border-top:1px solid #282d35}
 .toolbar small{color:#9098a3}
@@ -111,25 +112,8 @@ button:hover{background:#232831}
 button.primary{background:#6944b9;border-color:#8059d5}
 button.danger{background:#421d23;border-color:#6b3038}
 
-.side{background:linear-gradient(180deg,#13161b,#0d0f13);border:1px solid #292e36;border-radius:15px;padding:14px;display:flex;flex-direction:column;gap:12px}
-.side h2{font-size:15px;margin:0}.muted{color:var(--muted);font-size:11px;line-height:1.45}
-.progress{height:7px;background:#252a31;border-radius:99px;overflow:hidden}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#7c3aed,#22d3ee);transition:.35s}
-.steps{display:flex;flex-direction:column;gap:6px}
-.step{display:grid;grid-template-columns:23px 1fr auto;gap:7px;align-items:center;border:1px solid #262b33;background:#101318;border-radius:8px;padding:8px}
-.step .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#272c34;font-size:10px;color:#aab2bc}
-.step b{font-size:11px}.step small{display:block;color:#7f8792;font-size:9.5px;margin-top:2px}.step em{font-style:normal;color:#707984;font-size:9px}
-.step.done{border-color:#245638;background:#0f1812}.step.done .n{background:#218044;color:#fff}.step.done em{color:var(--green)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.stat{background:#0b0e12;border:1px solid #252a32;border-radius:7px;padding:7px}.stat b{display:block;color:#7e8792;font-size:9px;font-weight:500}.stat span{font-size:11px}
-.on{color:var(--green)}.off{color:var(--red)}
-.log{height:145px;overflow:auto;background:#07090c;border:1px solid #252a32;border-radius:8px;padding:7px;font:10px/1.6 ui-monospace,Consolas,monospace;color:#aeb5bf}
-.log .ok{color:var(--green)}.log .err{color:var(--red)}.log .warn{color:#f2c75c}
-.section{border-top:1px solid #292e36;padding-top:10px}
-.section h3{font-size:11px;margin:0 0 7px;color:#cbd1d8}
-.parts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.part{background:#101318;border:1px solid #272c34;border-radius:7px;padding:7px;cursor:pointer}
-.part:hover{border-color:#65489b}.part b{font-size:10px;display:block}.part small{font-size:9px;color:#7e8792}
-.note{font-size:9.5px;color:#747d88;line-height:1.45}
+.layout{display:grid;grid-template-columns:1fr;gap:14px}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -182,59 +166,6 @@ button.danger{background:#421d23;border-color:#6b3038}
  </div>
 </main>
 
-<aside class="side">
- <div><h2>Learner Control Panel</h2><div class="muted">The main scene is the virtual hardware. Click the actual parts in the photograph or use the small controls below.</div></div>
-
- <div>
-  <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:5px"><span>Simulation progress</span><b id="pct">0%</b></div>
-  <div class="progress"><i id="bar"></i></div>
- </div>
-
- <div class="steps">
-  <div class="step" id="st1"><span class="n">1</span><div><b>Power on PC</b><small>Press the physical case button</small></div><em>WAIT</em></div>
-  <div class="step" id="st2"><span class="n">2</span><div><b>Connect display</b><small>Connect GPU → monitor</small></div><em>WAIT</em></div>
-  <div class="step" id="st3"><span class="n">3</span><div><b>Watch POST / BIOS</b><small>Observe the monitor</small></div><em>WAIT</em></div>
-  <div class="step" id="st4"><span class="n">4</span><div><b>Use keyboard & mouse</b><small>Interact after OS loads</small></div><em>WAIT</em></div>
- </div>
-
- <div class="section">
-  <h3>Live hardware status</h3>
-  <div class="stats">
-   <div class="stat"><b>POWER LED</b><span id="powerSt" class="off">OFF</span></div>
-   <div class="stat"><b>CASE FANS</b><span id="fanSt" class="off">STOPPED</span></div>
-   <div class="stat"><b>AIO PUMP</b><span id="pumpSt" class="off">OFF</span></div>
-   <div class="stat"><b>RGB RAM</b><span id="ramSt" class="off">OFF</span></div>
-   <div class="stat"><b>KEYBOARD</b><span id="keySt" class="off">DARK</span></div>
-   <div class="stat"><b>MOUSE</b><span id="mouseSt" class="off">DARK</span></div>
-   <div class="stat"><b>DISPLAY</b><span id="displaySt" class="off">NO SIGNAL</span></div>
-   <div class="stat"><b>OS</b><span id="osSt" class="off">OFFLINE</span></div>
-  </div>
- </div>
-
- <div class="section">
-  <h3>Physical controls</h3>
-  <div class="parts">
-   <div class="part" id="pwr"><b>⏻ Power</b><small>Start / shut down</small></div>
-   <div class="part" id="display"><b>🔌 Display cable</b><small>Connect / disconnect</small></div>
-   <div class="part" id="key"><b>⌨ Keyboard</b><small>Press a key</small></div>
-   <div class="part" id="mouse"><b>🖱 Mouse</b><small>Move / click</small></div>
-   <div class="part" id="inspectPart"><b>🪟 Cabinet</b><small>Inspect internals</small></div>
-   <div class="part" id="monitor"><b>🖥 Monitor</b><small>Inspect display</small></div>
-  </div>
- </div>
-
- <div class="section">
-  <h3>System event log</h3>
-  <div id="log" class="log"></div>
- </div>
-
- <div class="buttons">
-  <button class="primary" id="training">▶ Start simulation</button>
-  <button class="danger" id="hardReset">↺ Reset</button>
- </div>
-
- <div class="note">The simulation deliberately models the sequence a learner would observe on a real desktop PC: standby → power rails → fans/LEDs/RGB → POST → BIOS → operating system → keyboard/mouse input.</div>
-</aside>
 </div>
 </div>
 
@@ -252,22 +183,11 @@ function sound(f,d=.06,delay=0,type='sine',gain=.03){
  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
  o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d+.03)}catch(e){}
 }
-function log(m,c=''){let d=document.createElement('div');d.textContent='['+new Date().toLocaleTimeString()+'] '+m;d.className=c;$('log').appendChild(d);$('log').scrollTop=$('log').scrollHeight}
+function log(m,c=''){let d=document.createElement('div');d.textContent=m;d.className=c;$('toast').appendChild(d);$('toast').scrollTop=$('toast').scrollHeight;setTimeout(()=>{if(d.parentNode)d.remove()},4000)}
 function toast(m){$('toast').textContent=m;$('toast').classList.add('show');clearTimeout(window.tt);window.tt=setTimeout(()=>$('toast').classList.remove('show'),1600)}
 function screen(id){['noSignal','post','bios','desktop'].forEach(x=>$(x).classList.remove('active'));$(id).classList.add('active');$('lcd').classList.toggle('live',id!=='noSignal')}
-function step(id,done){$(id).classList.toggle('done',done);$(id).querySelector('em').textContent=done?'DONE':'WAIT'}
 function update(){
  $('photo').classList.toggle('powered',S.power);$('photo').classList.toggle('connected',S.display);$('photo').classList.toggle('inspect',S.inspect);
- $('powerSt').textContent=S.power?'ON':'OFF';$('powerSt').className=S.power?'on':'off';
- $('fanSt').textContent=S.power?'SPINNING':'STOPPED';$('fanSt').className=S.power?'on':'off';
- $('pumpSt').textContent=S.power?'RUNNING':'OFF';$('pumpSt').className=S.power?'on':'off';
- $('ramSt').textContent=S.power?'LIT':'OFF';$('ramSt').className=S.power?'on':'off';
- $('keySt').textContent=S.power?'RGB ON':'DARK';$('keySt').className=S.power?'on':'off';
- $('mouseSt').textContent=S.power?'RGB ON':'DARK';$('mouseSt').className=S.power?'on':'off';
- $('displaySt').textContent=S.display?'SIGNAL LINKED':'NO SIGNAL';$('displaySt').className=S.display?'on':'off';
- $('osSt').textContent=S.os?'ONLINE':'OFFLINE';$('osSt').className=S.os?'on':'off';
- step('st1',S.power);step('st2',S.display);step('st3',S.post);step('st4',S.os);
- let n=[S.power,S.display,S.post,S.os].filter(Boolean).length*25;$('bar').style.width=n+'%';$('pct').textContent=n+'%';
 }
 function connectDisplay(){
  if(!S.power){toast('Display cable connected');}
@@ -320,18 +240,17 @@ function inspect(){
 }
 function monitor(){toast(S.display?'Monitor: active 4K video signal':'Monitor: NO SIGNAL');log(S.display?'Monitor inspected — active video output.':'Monitor inspected — waiting for display cable.')}
 function reset(){
- clear();Object.assign(S,{power:false,display:false,post:false,os:false,inspect:false});screen('noSignal');$('log').innerHTML='';
+ clear();Object.assign(S,{power:false,display:false,post:false,os:false,inspect:false});screen('noSignal');$('toast').innerHTML='';
  $('sceneMsg').textContent='PC is completely off. Press the physical power button.';
- log('Cold reset complete — PC is in a powered-off state.');update()
+ update()
 }
-$('powerHotspot').onclick=power;$('pwr').onclick=power;
-$('cableHotspot').onclick=connectDisplay;$('display').onclick=connectDisplay;
-$('keyboardHotspot').onclick=keyPress;$('key').onclick=keyPress;
-$('mouseHotspot').onclick=mouseClick;$('mouse').onclick=mouseClick;
-$('caseHotspot').onclick=inspect;$('inspectPart').onclick=inspect;$('inspect').onclick=inspect;
-$('monitorHotspot').onclick=monitor;$('monitor').onclick=monitor;
-$('reset').onclick=reset;$('hardReset').onclick=reset;
-$('training').onclick=()=>{reset();later(700,power);later(2300,connectDisplay);toast('Guided simulation started')};
+$('powerHotspot').onclick=power;
+$('cableHotspot').onclick=connectDisplay;
+$('keyboardHotspot').onclick=keyPress;
+$('mouseHotspot').onclick=mouseClick;
+$('caseHotspot').onclick=inspect;
+$('monitorHotspot').onclick=monitor;
+$('reset').onclick=reset;
 
 log('Virtual PC ready — click the physical power button in the photograph.');
 update();
